@@ -1,0 +1,50 @@
+{% extends 'public/base.html' %}
+{% block content %}
+    <!-- Секция животных -->
+    <section id="animals" class="mb-5">
+        <h2 class="mb-3">Животные, которые ищут дом</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            {% for animal in animals %}
+                <div class="col">
+                    <div class="card animal-card h-100">
+                        {% if animal.photo %}
+                            <img src="{{ animal.photo.url }}" class="card-img-top" alt="{{ animal.name }}">
+                        {% else %}
+                            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center text-white" style="height:250px;">Нет фото</div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ animal.name }}</h5>
+                            <p class="card-text text-muted">{{ animal.get_species_display }}{% if animal.breed %}, {{ animal.breed }}{% endif %}</p>
+                            <span class="badge bg-info text-dark">{{ animal.get_status_display }}</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="{% url 'animal_detail' animal.id %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Пока нет доступных животных.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Секция статей -->
+    <section id="articles">
+        <h2 class="mb-3">Последние новости</h2>
+        <div class="row">
+            {% for article in articles %}
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ article.title }}</h5>
+                            <p class="card-text text-muted small">{{ article.publication_date|date:"d.m.Y" }}</p>
+                            <a href="{% url 'article_detail' article.id %}" class="btn btn-sm btn-outline-secondary">Читать</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Статей пока нет.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'public/base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1>{{ product.name }}</h1>
+        <p>Категория: {{ product.category.name }}</p>
+        <p class="lead">{{ product.price }} руб.</p>
+        <p>{{ product.description|linebreaks }}</p>
+        <form action="{% url 'cart_add' product.id %}" method="post" class="mb-3">
+            {% csrf_token %}
+            <div class="input-group w-50">
+                <span class="input-group-text">Кол-во</span>
+                <input type="number" name="quantity" value="1" min="1" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-success mt-2">В корзину</button>
+        </form>
+        <a href="{% url 'product_list' %}" class="btn btn-outline-secondary">Назад в каталог</a>
+    </div>
+</div>
+{% endblock %}

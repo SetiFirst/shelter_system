@@ -1,0 +1,9 @@
+{% extends 'public/base.html' %}
+{% block content %}
+<div class="text-center">
+    <h1>Спасибо за заказ!</h1>
+    <p>Номер вашего заказа: <strong>#{{ order.id }}</strong></p>
+    <p>Мы свяжемся с вами в ближайшее время.</p>
+    <a href="/" class="btn btn-primary">На главную</a>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'public/base.html' %}
+{% block content %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ animal.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-6">
+            {% if animal.photo %}
+                <img src="{{ animal.photo.url }}" class="img-fluid rounded" alt="{{ animal.name }}">
+            {% else %}
+                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 400px;">Нет фото</div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1>{{ animal.name }}</h1>
+            <p><strong>Вид:</strong> {{ animal.get_species_display }}</p>
+            {% if animal.breed %}<p><strong>Порода:</strong> {{ animal.breed }}</p>{% endif %}
+            <p><strong>Статус:</strong> <span class="badge bg-info text-dark">{{ animal.get_status_display }}</span></p>
+            <p><strong>Поступил в приют:</strong> {{ animal.arrival_date|date:"d.m.Y" }}</p>
+            <hr>
+            <p>{{ animal.description|linebreaks }}</p>
+            <a href="/" class="btn btn-primary">Вернуться к списку</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,16 @@
+from django.contrib import admin
+from django.contrib.auth.models import User
+from django.contrib.auth.admin import UserAdmin as DefaultUserAdmin
+from .models import UserProfile
+
+class UserProfileInline(admin.StackedInline):
+    model = UserProfile
+    can_delete = False
+    verbose_name_plural = 'Профиль'
+
+class UserAdmin(DefaultUserAdmin):
+    inlines = [UserProfileInline]
+
+# Перерегистрируем стандартную админку User
+admin.site.unregister(User)
+admin.site.register(User, UserAdmin)
